@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Ysfire.PortProxy.Client</AssemblyName>
+    <RootNamespace>Ysfire.PortProxy</RootNamespace>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="images\close.png" />
+    <None Remove="images\computer.png" />
+    <None Remove="images\connect.png" />
+    <None Remove="images\copy.png" />
+    <None Remove="images\host.png" />
+    <None Remove="images\linux.png" />
+    <None Remove="images\setting.png" />
+    <None Remove="images\swagger.png" />
+    <None Remove="images\windows.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.122" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ysfire.PortProxy.Core\Ysfire.PortProxy.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\close.png" />
+    <Resource Include="images\computer.png" />
+    <Resource Include="images\connect.png" />
+    <Resource Include="images\copy.png" />
+    <Resource Include="images\host.png" />
+    <Resource Include="images\linux.png" />
+    <Resource Include="images\setting.png" />
+    <Resource Include="images\swagger.png" />
+    <Resource Include="images\windows.png" />
+  </ItemGroup>
+</Project>

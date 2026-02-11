@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.3.11426.168 d18.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ysfire.PortProxy.Client", "Ysfire.PortProxy.Client.csproj", "{33404732-B264-4A61-9A5A-06706C81178A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ysfire.PortProxy.Core", "..\Ysfire.PortProxy.Core\Ysfire.PortProxy.Core.csproj", "{2E8C3EF9-2BF4-4CCC-868C-AE3808A52A6C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{33404732-B264-4A61-9A5A-06706C81178A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33404732-B264-4A61-9A5A-06706C81178A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33404732-B264-4A61-9A5A-06706C81178A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33404732-B264-4A61-9A5A-06706C81178A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E8C3EF9-2BF4-4CCC-868C-AE3808A52A6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E8C3EF9-2BF4-4CCC-868C-AE3808A52A6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E8C3EF9-2BF4-4CCC-868C-AE3808A52A6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E8C3EF9-2BF4-4CCC-868C-AE3808A52A6C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {39735313-5A98-42DC-AE93-89F46A250BCB}
+	EndGlobalSection
+EndGlobal

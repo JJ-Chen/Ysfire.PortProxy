@@ -1,0 +1,94 @@
+﻿<Window x:Class="Ysfire.PortProxy.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:prism="http://prismlibrary.com/"
+        Title="Port Proxy"
+        Width="800"
+        Height="550"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Menu.Background" Color="#E3E5E8" />
+
+        <Style x:Key="MenuTextBlockStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="10,10" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+
+        <Style x:Key="MenuItemStyle" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                        <Border x:Name="MenuBoder"
+                                Margin="0,0,0,1"
+                                Background="{StaticResource Menu.Background}">
+                            <ContentPresenter Margin="10,0,0,0"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="MenuBoder" Property="Background" Value="white" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                    <Condition Property="IsSelected" Value="False" />
+                                </MultiTrigger.Conditions>
+                                <MultiTrigger.Setters>
+                                    <Setter TargetName="MenuBoder" Property="Background" Value="white" />
+                                </MultiTrigger.Setters>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource PrimaryBrush}" />
+
+        <StackPanel Orientation="Horizontal" Margin="1" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <ListBox x:Name="List"
+                     Width="180"
+                     Background="{StaticResource Menu.Background}"
+                     BorderThickness="0"
+                     ItemsSource="{Binding Menus}"
+                     SelectedItem="{Binding SelectedMenu}"
+                     SelectedIndex="0"
+                     FontSize="18"
+                     ItemContainerStyle="{StaticResource MenuItemStyle}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="26"
+                                   Height="20"
+                                   Source="{Binding ImageSource}" />
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource MenuTextBlockStyle}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding ExecuteCommand}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ListBox>
+
+            <ContentControl Grid.Column="1" prism:RegionManager.RegionName="ContentRegion" />
+        </Grid>
+    </Grid>
+</Window>
